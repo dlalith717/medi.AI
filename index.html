@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medi.AI | Intelligent Triage System</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ============ LOGIN PAGE ============ -->
+<section id="loginPage" class="centered">
+    <div class="card">
+        <h1>Medi.<span>AI</span></h1>
+        <p>AI-Based Clinical Decision Support</p>
+
+        <button onclick="showPatient()">Patient Portal</button>
+        <button onclick="showDoctor()" class="secondary">Doctor Dashboard</button>
+    </div>
+</section>
+
+<!-- ============ PATIENT DASHBOARD ============ -->
+<section id="patientPage" class="hidden">
+
+    <header>
+        <h2>Patient Risk Assessment</h2>
+        <button onclick="logout()" class="danger">Logout</button>
+    </header>
+
+    <div class="form-grid">
+        <input id="age" type="number" placeholder="Age">
+        <input id="gender" type="text" placeholder="Gender">
+        <input id="bp" type="text" placeholder="Blood Pressure (120/80)">
+        <input id="hr" type="number" placeholder="Heart Rate">
+        <input id="temp" type="number" placeholder="Temperature">
+        <input id="conditions" type="text" placeholder="Pre-existing Conditions">
+    </div>
+
+    <textarea id="symptoms" placeholder="Describe Symptoms..."></textarea>
+
+    <input type="file" id="ehrFile">
+
+    <button onclick="analyze()" class="primary">Run AI Risk Classification</button>
+
+    <!-- RESULT -->
+    <div id="resultCard" class="result hidden">
+        <h3>AI Assessment Result</h3>
+        <p>Risk Level: <span id="riskText"></span></p>
+        <p>Department: <span id="deptText"></span></p>
+        <p>Confidence: <span id="confidenceText"></span></p>
+
+        <h4>Explainability</h4>
+        <p id="explainText"></p>
+
+        <canvas id="riskChart"></canvas>
+    </div>
+
+</section>
+
+<!-- ============ DOCTOR DASHBOARD ============ -->
+<section id="doctorPage" class="hidden">
+
+    <header>
+        <h2>Doctor Dashboard</h2>
+        <button onclick="logout()" class="danger">Logout</button>
+    </header>
+
+    <div class="table-container">
+        <h3>Patient Queue</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Risk</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+            <tbody id="queueTable"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
